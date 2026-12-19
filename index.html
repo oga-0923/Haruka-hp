@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>インドカレー ハルカ 袋井店</title>
+<meta name="description" content="袋井市のインドカレー ハルカ。本場のシェフが26種類のスパイスを駆使する本格派カレーと、窯で焼き上げるできたてのナン。駐車場15台完備。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#120c08;          /* 背景（深いスパイスブラウン） */
+  --bg2:#1c130d;         /* セクション背景 */
+  --gold:#f2a93b;        /* ターメリックゴールド（メインアクセント） */
+  --red:#d6452b;         /* チリレッド（サブアクセント） */
+  --cream:#f6ead8;       /* 文字色 */
+  --muted:#b9a58d;       /* 補助文字 */
+  --line:rgba(242,169,59,.22);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--cream);font-family:"Zen Kaku Gothic New",sans-serif;line-height:1.9;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{width:min(1120px,100% - 32px);margin-inline:auto}
+.en{font-family:"Cormorant Garamond",serif;letter-spacing:.18em}
+.mincho{font-family:"Shippori Mincho B1",serif}
+
+/* ---------- Header ---------- */
+header{position:fixed;inset:0 0 auto;z-index:50;transition:.4s;padding:18px 0}
+header.scrolled{background:rgba(18,12,8,.88);backdrop-filter:blur(10px);padding:10px 0;border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{display:flex;flex-direction:column;line-height:1.1}
+.logo b{font-family:"Shippori Mincho B1",serif;font-size:1.35rem;letter-spacing:.12em}
+.logo small{font-size:.62rem;color:var(--gold);letter-spacing:.3em}
+.menu{display:flex;gap:28px;list-style:none;font-size:.88rem;letter-spacing:.1em}
+.menu a{position:relative;padding:4px 0}
+.menu a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--gold);transition:.3s}
+.menu a:hover::after{width:100%}
+.tel-btn{border:1px solid var(--gold);color:var(--gold);padding:8px 18px;border-radius:999px;font-size:.85rem;white-space:nowrap;transition:.3s}
+.tel-btn:hover{background:var(--gold);color:var(--bg)}
+.burger{display:none;background:none;border:0;width:36px;height:36px;cursor:pointer}
+.burger span{display:block;height:2px;background:var(--cream);margin:7px 4px;transition:.3s}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;min-height:100svh;display:grid;place-items:center;overflow:hidden;text-align:center;
+  background:
+    radial-gradient(ellipse at 50% 60%,rgba(214,69,43,.35),transparent 60%),
+    radial-gradient(ellipse at 20% 20%,rgba(242,169,59,.18),transparent 50%),
+    var(--bg)}
+/* ▼写真を使う場合：下の行のコメントを外して画像パスを入れる */
+/* .hero{background:linear-gradient(rgba(18,12,8,.6),rgba(18,12,8,.85)),url("img/top_img20.jpg") center/cover;} */
+.mandala{position:absolute;width:min(110vmin,900px);aspect-ratio:1;opacity:.5;animation:spin 90s linear infinite}
+.mandala.small{width:min(70vmin,560px);opacity:.35;animation-direction:reverse;animation-duration:60s}
+@keyframes spin{to{transform:rotate(360deg)}}
+.spice{position:absolute;border-radius:50%;filter:blur(1px);animation:float 8s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-24px)}}
+.hero-inner{position:relative;z-index:2;padding:120px 16px 80px}
+.hero .eyebrow{color:var(--gold);font-size:.8rem;letter-spacing:.5em;margin-bottom:18px;opacity:0;animation:up 1s .2s forwards}
+.hero h1{font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:clamp(2.6rem,9vw,6.4rem);line-height:1.15;letter-spacing:.06em;opacity:0;animation:up 1s .4s forwards}
+.hero h1 em{font-style:normal;background:linear-gradient(120deg,var(--gold),var(--red));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{margin:22px auto 0;max-width:560px;color:var(--muted);font-size:clamp(.92rem,2.4vw,1.05rem);opacity:0;animation:up 1s .6s forwards}
+.status{display:inline-flex;align-items:center;gap:10px;margin-top:30px;padding:10px 20px;border:1px solid var(--line);border-radius:999px;font-size:.85rem;background:rgba(0,0,0,.25);opacity:0;animation:up 1s .8s forwards}
+.status i{width:9px;height:9px;border-radius:50%;background:#888}
+.status.open i{background:#5bd67a;box-shadow:0 0 0 0 rgba(91,214,122,.6);animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(91,214,122,0)}100%{box-shadow:0 0 0 0 rgba(91,214,122,0)}}
+.hero-cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:28px;opacity:0;animation:up 1s 1s forwards}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 30px;border-radius:999px;font-weight:700;letter-spacing:.08em;transition:.3s}
+.btn.primary{background:linear-gradient(120deg,var(--gold),var(--red));color:#1a0f08}
+.btn.primary:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(214,69,43,.4)}
+.btn.ghost{border:1px solid var(--cream)}
+.btn.ghost:hover{background:var(--cream);color:var(--bg)}
+@keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.scroll-hint{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);font-size:.65rem;letter-spacing:.4em;color:var(--muted);z-index:2}
+.scroll-hint::after{content:"";display:block;width:1px;height:46px;margin:10px auto 0;background:linear-gradient(var(--gold),transparent);animation:drop 2s infinite}
+@keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ---------- Marquee ---------- */
+.marquee{border-block:1px solid var(--line);overflow:hidden;padding:16px 0;background:var(--bg2)}
+.marquee div{display:flex;gap:48px;width:max-content;animation:slide 30s linear infinite;font-family:"Cormorant Garamond",serif;font-size:1.4rem;letter-spacing:.2em;color:var(--gold)}
+.marquee span::after{content:"✦";margin-left:48px;color:var(--red)}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* ---------- Sections ---------- */
+section{padding:clamp(80px,12vw,140px) 0}
+.sec-head{text-align:center;margin-bottom:56px}
+.sec-head .en{color:var(--gold);font-size:.85rem;letter-spacing:.5em}
+.sec-head h2{font-family:"Shippori Mincho B1",serif;font-size:clamp(1.7rem,4.6vw,2.6rem);margin-top:6px;letter-spacing:.08em}
+.reveal{opacity:0;transform:translateY(40px);transition:1s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* News */
+.news{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.news-card{position:relative;padding:36px 32px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(160deg,rgba(242,169,59,.08),transparent 60%);overflow:hidden;transition:.4s}
+.news-card:hover{transform:translateY(-6px);border-color:var(--gold)}
+.news-card .tag{display:inline-block;font-size:.7rem;letter-spacing:.2em;padding:4px 12px;border-radius:999px;background:var(--red);color:#fff;margin-bottom:16px}
+.news-card h3{font-family:"Shippori Mincho B1",serif;font-size:1.35rem;line-height:1.5}
+.news-card .big{font-family:"Cormorant Garamond",serif;font-size:4.2rem;line-height:1;color:var(--gold);margin:12px 0 6px}
+.news-card .big small{font-size:1.2rem;margin-left:4px}
+.news-card p{color:var(--muted);font-size:.9rem}
+.news-card .deco{position:absolute;right:-30px;bottom:-30px;font-size:9rem;opacity:.08;line-height:1}
+
+/* About */
+.about{background:var(--bg2);position:relative;overflow:hidden}
+.about-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(40px,6vw,90px);align-items:center}
+.about-visual{position:relative;aspect-ratio:4/5;border-radius:200px 200px 24px 24px;overflow:hidden;
+  background:radial-gradient(circle at 50% 40%,#f2a93b 0,#d6452b 45%,#5a1a0e 80%)}
+/* ▼写真を使う場合：background を url("img/top_img21.jpg") center/cover に差し替え */
+.about-visual svg{position:absolute;inset:0;width:100%;height:100%}
+.about-visual .badge{position:absolute;left:24px;bottom:24px;background:rgba(18,12,8,.85);backdrop-filter:blur(6px);padding:16px 22px;border-radius:14px;border:1px solid var(--line)}
+.about-visual .badge b{font-family:"Cormorant Garamond",serif;font-size:2.6rem;color:var(--gold);line-height:1}
+.about-text h2{font-family:"Shippori Mincho B1",serif;font-size:clamp(1.6rem,4vw,2.4rem);line-height:1.6;margin:10px 0 24px}
+.about-text p{color:var(--muted);margin-bottom:16px}
+.points{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:30px}
+.point{display:flex;gap:12px;align-items:center;padding:14px 16px;border:1px solid var(--line);border-radius:14px;font-size:.9rem}
+.point span{font-size:1.4rem}
+
+/* Stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:20px;overflow:hidden;margin-top:80px}
+.stat{background:var(--bg2);padding:34px 16px;text-align:center}
+.stat b{display:block;font-family:"Cormorant Garamond",serif;font-size:clamp(2.4rem,6vw,3.6rem);color:var(--gold);line-height:1}
+.stat span{font-size:.8rem;color:var(--muted);letter-spacing:.1em}
+
+/* Menu */
+.menu-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
+.mcard{grid-column:span 2;position:relative;min-height:300px;border-radius:24px;overflow:hidden;padding:30px;display:flex;flex-direction:column;justify-content:flex-end;border:1px solid var(--line);transition:.5s;isolation:isolate}
+.mcard.wide{grid-column:span 3}
+.mcard::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--g);transition:.6s}
+.mcard:hover::before{transform:scale(1.08)}
+.mcard:hover{border-color:var(--gold)}
+.mcard .num{position:absolute;top:22px;right:26px;font-family:"Cormorant Garamond",serif;font-size:1rem;color:var(--gold);letter-spacing:.2em}
+.mcard .icon{font-size:3rem;margin-bottom:auto}
+.mcard .en{font-size:.78rem;color:var(--gold)}
+.mcard h3{font-family:"Shippori Mincho B1",serif;font-size:1.7rem;letter-spacing:.1em}
+.mcard p{font-size:.86rem;color:var(--muted)}
+.mcard .arrow{margin-top:14px;display:inline-flex;align-items:center;gap:8px;font-size:.8rem;letter-spacing:.2em}
+.mcard .arrow::after{content:"→";transition:.3s}
+.mcard:hover .arrow::after{transform:translateX(6px)}
+
+/* Info */
+.info{background:var(--bg2)}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+dl.table{border-top:1px solid var(--line)}
+dl.table div{display:grid;grid-template-columns:110px 1fr;padding:20px 4px;border-bottom:1px solid var(--line)}
+dl.table dt{color:var(--gold);font-size:.85rem;letter-spacing:.15em}
+dl.table dd b{font-family:"Cormorant Garamond",serif;font-size:1.5rem;letter-spacing:.05em}
+.hours{display:flex;flex-wrap:wrap;gap:8px 24px}
+.hours span small{display:inline-block;font-size:.7rem;padding:2px 10px;border:1px solid var(--line);border-radius:999px;margin-right:8px;color:var(--gold)}
+.map{border-radius:24px;overflow:hidden;border:1px solid var(--line);min-height:380px}
+.map iframe{width:100%;height:100%;min-height:380px;border:0;filter:grayscale(.6) invert(.9) hue-rotate(180deg) contrast(.9)}
+.pay{margin-top:28px}
+.pay h4{font-size:.8rem;color:var(--gold);letter-spacing:.2em;margin-bottom:12px;font-weight:500}
+.pay ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none}
+.pay li{padding:6px 14px;border:1px solid var(--line);border-radius:8px;font-size:.8rem;background:rgba(255,255,255,.03)}
+
+/* CTA */
+.cta{text-align:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at center,rgba(214,69,43,.3),transparent 70%)}
+.cta h2{font-family:"Shippori Mincho B1",serif;font-size:clamp(1.8rem,5vw,3rem);line-height:1.5}
+.cta .telbig{display:inline-block;margin-top:24px;font-family:"Cormorant Garamond",serif;font-size:clamp(2.4rem,8vw,4.4rem);color:var(--gold);letter-spacing:.06em}
+
+/* Footer */
+footer{border-top:1px solid var(--line);padding:50px 0 100px;text-align:center;color:var(--muted);font-size:.8rem}
+footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 26px;margin-bottom:24px;color:var(--cream)}
+footer .logo{align-items:center;margin-bottom:20px}
+
+/* Mobile sticky bar */
+.sticky{display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:60;gap:10px}
+.sticky a{flex:1;text-align:center;padding:14px;border-radius:14px;font-weight:700;font-size:.9rem}
+.sticky .s1{background:linear-gradient(120deg,var(--gold),var(--red));color:#1a0f08}
+.sticky .s2{background:rgba(28,19,13,.95);border:1px solid var(--line)}
+
+/* ---------- Responsive ---------- */
+@media (max-width:900px){
+  .menu,.tel-btn{display:none}
+  .burger{display:block}
+  .menu.open{display:flex;position:fixed;inset:64px 0 auto;flex-direction:column;background:rgba(18,12,8,.97);padding:30px 24px;gap:20px;font-size:1.05rem;border-bottom:1px solid var(--line)}
+  .about-grid,.info-grid{grid-template-columns:1fr}
+  .about-visual{max-width:420px;margin-inline:auto;width:100%}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .menu-grid{grid-template-columns:1fr}
+  .mcard,.mcard.wide{grid-column:auto;min-height:220px}
+  .sticky{display:flex}
+}
+@media (max-width:480px){
+  .points{grid-template-columns:1fr}
+  dl.table div{grid-template-columns:84px 1fr}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<!-- ===== Header ===== -->
+<header id="hdr">
+  <div class="wrap nav">
+    <a href="#top" class="logo"><b>ハルカ</b><small>INDIAN CURRY</small></a>
+    <ul class="menu" id="menu">
+      <li><a href="https://www.fukuroi.indiacurry-haruka.com/lunch.html">ランチ</a></li>
+      <li><a href="https://www.fukuroi.indiacurry-haruka.com/dinner.html">ディナー</a></li>
+      <li><a href="https://www.fukuroi.indiacurry-haruka.com/takeout.html">テイクアウト</a></li>
+      <li><a href="#info">店舗情報</a></li>
+      <li><a href="https://www.fukuroi.indiacurry-haruka.com/coupon.html">クーポン</a></li>
+    </ul>
+    <a href="tel:0538444478" class="tel-btn">☎ 0538-44-4478</a>
+    <button class="burger" id="burger" aria-label="メニュー"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- ===== Hero ===== -->
+<section class="hero" id="top">
+  <svg class="mandala" viewBox="0 0 200 200" aria-hidden="true">
+    <g fill="none" stroke="#f2a93b" stroke-width=".35">
+      <circle cx="100" cy="100" r="96"/><circle cx="100" cy="100" r="80"/><circle cx="100" cy="100" r="60"/><circle cx="100" cy="100" r="34"/>
+      <g id="petal"><path d="M100 4 Q112 30 100 40 Q88 30 100 4Z"/><path d="M100 20 Q120 50 100 66 Q80 50 100 20Z"/></g>
+    </g>
+  </svg>
+  <svg class="mandala small" viewBox="0 0 200 200" aria-hidden="true">
+    <g fill="none" stroke="#d6452b" stroke-width=".5" id="ring2"></g>
+  </svg>
+  <div class="spice" style="width:10px;height:10px;background:#f2a93b;top:22%;left:14%"></div>
+  <div class="spice" style="width:6px;height:6px;background:#d6452b;top:70%;left:20%;animation-delay:-3s"></div>
+  <div class="spice" style="width:14px;height:14px;background:#7a9a3a;top:30%;right:16%;animation-delay:-5s;opacity:.7"></div>
+  <div class="spice" style="width:8px;height:8px;background:#f2a93b;bottom:24%;right:24%;animation-delay:-2s"></div>
+
+  <div class="hero-inner">
+    <p class="eyebrow en">AUTHENTIC INDIAN CURRY · FUKUROI</p>
+    <h1>26の<em>スパイス</em>が、<br>今日を熱くする。</h1>
+    <p class="lead">本場のシェフが仕上げる本格カレーと、窯で焼き上げるアツアツのナン。袋井のインドカレー ハルカ。</p>
+    <div class="status" id="status"><i></i><span>営業状況を確認中…</span></div>
+    <div class="hero-cta">
+      <a href="https://www.fukuroi.indiacurry-haruka.com/lunch.html" class="btn primary">メニューを見る</a>
+      <a href="tel:0538444478" class="btn ghost">☎ 電話する</a>
+    </div>
+  </div>
+  <div class="scroll-hint en">SCROLL</div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div>
+  <span>BUTTER CHICKEN</span><span>KEEMA</span><span>FRESH NAAN</span><span>TANDOORI</span><span>LASSI</span><span>26 SPICES</span><span>PARTY PLAN</span>
+  <span>BUTTER CHICKEN</span><span>KEEMA</span><span>FRESH NAAN</span><span>TANDOORI</span><span>LASSI</span><span>26 SPICES</span><span>PARTY PLAN</span>
+</div></div>
+
+<!-- ===== News ===== -->
+<section id="news">
+  <div class="wrap">
+    <div class="sec-head reveal"><p class="en">NEWS</p><h2>更新情報・お知らせ</h2></div>
+    <div class="news">
+      <article class="news-card reveal">
+        <span class="tag">HAPPY HOUR</span>
+        <h3>11:00〜19:00 限定<br>生ビールがお得に</h3>
+        <div class="big">330<small>円</small></div>
+        <p>スパイスの効いたカレーに、キンと冷えた生ビールを。</p>
+        <div class="deco">🍺</div>
+      </article>
+      <article class="news-card reveal">
+        <span class="tag">PARTY</span>
+        <h3>食べ放題・飲み放題<br>パーティメニュー</h3>
+        <div class="big" style="font-size:2.6rem">ALL YOU CAN</div>
+        <p>ご家族・団体様のパーティ、歓送迎会に。詳しくはお電話でお気軽にどうぞ。</p>
+        <div class="deco">🎉</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== About ===== -->
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-visual reveal">
+        <svg viewBox="0 0 400 500" aria-hidden="true">
+          <circle cx="200" cy="230" r="130" fill="#2a120a" opacity=".55"/>
+          <circle cx="200" cy="230" r="112" fill="#e0812a"/>
+          <circle cx="200" cy="230" r="112" fill="url(#cg)"/>
+          <defs><radialGradient id="cg"><stop offset="0" stop-color="#f7b955"/><stop offset="1" stop-color="#b8441d"/></radialGradient></defs>
+          <path d="M150 200 q20 -14 40 0 t40 0" stroke="#fff3df" stroke-width="5" fill="none" opacity=".75" stroke-linecap="round"/>
+          <path d="M160 250 q24 -12 48 0 t36 0" stroke="#fff3df" stroke-width="4" fill="none" opacity=".55" stroke-linecap="round"/>
+          <circle cx="235" cy="205" r="5" fill="#4f7a2a"/><circle cx="170" cy="270" r="4" fill="#4f7a2a"/><circle cx="250" cy="260" r="4" fill="#4f7a2a"/>
+          <ellipse cx="320" cy="390" rx="80" ry="40" fill="#f3d9a6" transform="rotate(-20 320 390)"/>
+          <circle cx="300" cy="380" r="6" fill="#a8672e" opacity=".6"/><circle cx="335" cy="395" r="8" fill="#a8672e" opacity=".5"/><circle cx="350" cy="372" r="4" fill="#a8672e" opacity=".6"/>
+        </svg>
+        <div class="badge"><b>26</b><div style="font-size:.78rem;color:var(--muted)">種類のスパイスを駆使</div></div>
+      </div>
+      <div class="about-text reveal">
+        <p class="en" style="color:var(--gold);font-size:.85rem;letter-spacing:.5em">ABOUT</p>
+        <h2>本場の味を、<br>お手頃に。家族みんなで。</h2>
+        <p>袋井市のインドカレー ハルカは、本場のシェフが26種類のスパイスを駆使する本格派カレーや、窯で焼き上げるできたてアツアツのナンをお手頃価格で楽しめるお店です。</p>
+        <p>インド料理の基本を守りつつ、日本人の口に合うバラエティーメニューを豊富にご用意。ご家族・団体様のパーティ、歓送迎会まで幅広くご利用いただけます。</p>
+        <div class="points">
+          <div class="point"><span>👶</span>お子様メニューあり</div>
+          <div class="point"><span>🔥</span>窯焼きのできたてナン</div>
+          <div class="point"><span>🥂</span>パーティ・歓送迎会</div>
+          <div class="point"><span>🚗</span>駐車場15台完備</div>
+        </div>
+      </div>
+    </div>
+    <div class="stats reveal">
+      <div class="stat"><b data-count="26">0</b><span>SPICES</span></div>
+      <div class="stat"><b data-count="15">0</b><span>PARKING</span></div>
+      <div class="stat"><b data-count="330">0</b><span>円 生ビール</span></div>
+      <div class="stat"><b>OK</b><span>キャッシュレス</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Menu ===== -->
+<section id="menu-sec">
+  <div class="wrap">
+    <div class="sec-head reveal"><p class="en">MENU</p><h2>メニュー</h2></div>
+    <div class="menu-grid">
+      <a href="https://www.fukuroi.indiacurry-haruka.com/lunch.html" class="mcard wide reveal" style="--g:linear-gradient(150deg,#e0902d,#8a2c16)">
+        <span class="num">01</span><span class="icon">🍛</span>
+        <span class="en">LUNCH</span><h3>ランチ</h3><p>11:00〜14:30｜カレーとナンのお得なセット</p><span class="arrow en">VIEW</span>
+      </a>
+      <a href="https://www.fukuroi.indiacurry-haruka.com/dinner.html" class="mcard wide reveal" style="--g:linear-gradient(150deg,#3a1d12,#0f0805)">
+        <span class="num">02</span><span class="icon">🍷</span>
+        <span class="en">DINNER</span><h3>ディナー</h3><p>17:30〜22:00｜タンドリー料理やお酒と共に</p><span class="arrow en">VIEW</span>
+      </a>
+      <a href="https://www.fukuroi.indiacurry-haruka.com/takeout.html" class="mcard reveal" style="--g:linear-gradient(150deg,#6b7f2a,#22280d)">
+        <span class="num">03</span><span class="icon">🥡</span>
+        <span class="en">TAKEOUT</span><h3>テイクアウト</h3><p>お店の味をご自宅で</p><span class="arrow en">VIEW</span>
+      </a>
+      <a href="#info" class="mcard reveal" style="--g:linear-gradient(150deg,#5a2a52,#1c0d1a)">
+        <span class="num">04</span><span class="icon">📍</span>
+        <span class="en">INFORMATION</span><h3>店舗情報</h3><p>アクセス・営業時間</p><span class="arrow en">VIEW</span>
+      </a>
+      <a href="https://www.fukuroi.indiacurry-haruka.com/coupon.html" class="mcard reveal" style="--g:linear-gradient(150deg,#c23a24,#4a120a)">
+        <span class="num">05</span><span class="icon">🎟️</span>
+        <span class="en">COUPON</span><h3>クーポン</h3><p>ご来店前にチェック</p><span class="arrow en">VIEW</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Info ===== -->
+<section class="info" id="info">
+  <div class="wrap">
+    <div class="sec-head reveal"><p class="en">ACCESS</p><h2>インドカレー ハルカ 袋井店</h2></div>
+    <div class="info-grid">
+      <div class="reveal">
+        <dl class="table">
+          <div><dt>住所</dt><dd>〒437-0038<br>静岡県袋井市大門14-10</dd></div>
+          <div><dt>TEL</dt><dd><a href="tel:0538444478"><b>0538-44-4478</b></a></dd></div>
+          <div><dt>営業時間</dt><dd class="hours"><span><small>LUNCH</small>11:00〜14:30</span><span><small>DINNER</small>17:30〜22:00</span></dd></div>
+          <div><dt>定休日</dt><dd>火曜日</dd></div>
+          <div><dt>駐車場</dt><dd>15台</dd></div>
+        </dl>
+        <div class="pay">
+          <h4>CASHLESS PAYMENT</h4>
+          <ul><li>au PAY</li><li>d払い</li><li>PayPay</li><li>楽天ペイ</li><li>VISA</li><li>Mastercard</li><li>AMEX</li></ul>
+        </div>
+      </div>
+      <div class="map reveal">
+        <iframe src="https://www.google.com/maps?q=静岡県袋井市大門14-10&output=embed" loading="lazy" title="地図"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA ===== -->
+<section class="cta">
+  <div class="wrap reveal">
+    <p class="en" style="color:var(--gold);font-size:.85rem;letter-spacing:.5em">RESERVATION</p>
+    <h2>ご予約・パーティのご相談は<br>お電話で。</h2>
+    <a href="tel:0538444478" class="telbig">0538-44-4478</a>
+    <p style="color:var(--muted);font-size:.85rem;margin-top:8px">定休日：火曜日</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="logo"><b>ハルカ</b><small>INDIAN CURRY · FUKUROI</small></div>
+    <nav>
+      <a href="#top">ホーム</a>
+      <a href="https://www.fukuroi.indiacurry-haruka.com/lunch.html">ランチ</a>
+      <a href="https://www.fukuroi.indiacurry-haruka.com/dinner.html">ディナー</a>
+      <a href="https://www.fukuroi.indiacurry-haruka.com/takeout.html">テイクアウト</a>
+      <a href="#info">店舗情報</a>
+      <a href="https://www.fukuroi.indiacurry-haruka.com/coupon.html">クーポン</a>
+    </nav>
+    <p>© インドカレー ハルカ 袋井店</p>
+  </div>
+</footer>
+
+<div class="sticky">
+  <a href="tel:0538444478" class="s1">☎ 電話する</a>
+  <a href="#info" class="s2">📍 アクセス</a>
+</div>
+
+<script>
+// マンダラの花びらを複製
+(function(){
+  const p=document.getElementById('petal'), g=p.parentNode;
+  for(let i=1;i<16;i++){const c=p.cloneNode(true);c.removeAttribute('id');c.setAttribute('transform',`rotate(${i*22.5} 100 100)`);g.appendChild(c);}
+  const r=document.getElementById('ring2');
+  for(let i=0;i<24;i++){const e=document.createElementNS('http://www.w3.org/2000/svg','ellipse');
+    e.setAttribute('cx',100);e.setAttribute('cy',30);e.setAttribute('rx',6);e.setAttribute('ry',22);
+    e.setAttribute('transform',`rotate(${i*15} 100 100)`);r.appendChild(e);}
+})();
+
+// ヘッダー
+const hdr=document.getElementById('hdr');
+addEventListener('scroll',()=>hdr.classList.toggle('scrolled',scrollY>40),{passive:true});
+const burger=document.getElementById('burger'),menu=document.getElementById('menu');
+burger.onclick=()=>menu.classList.toggle('open');
+menu.querySelectorAll('a').forEach(a=>a.onclick=()=>menu.classList.remove('open'));
+
+// 営業中判定（日本時間）
+(function(){
+  const now=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Tokyo'}));
+  const d=now.getDay(), m=now.getHours()*60+now.getMinutes();
+  const CLOSED_DAY=2; // 2=火曜日
+  const slots=[[660,870,'ランチ営業中'],[1050,1320,'ディナー営業中']];
+  const el=document.getElementById('status'), t=el.querySelector('span');
+  if(d===CLOSED_DAY){t.textContent='本日は定休日です（火曜日）';return;}
+  for(const [s,e,l] of slots){ if(m>=s&&m<e){el.classList.add('open');t.textContent=`${l}｜〜${String(Math.floor(e/60)).padStart(2,'0')}:${String(e%60).padStart(2,'0')}`;return;} }
+  t.textContent = m<660?'本日 11:00 オープン' : m<1050?'ディナーは 17:30 から' : '本日の営業は終了しました';
+})();
+
+// スクロールでふわっと表示 & カウントアップ
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;
+  e.target.classList.add('in');
+  e.target.querySelectorAll('[data-count]').forEach(n=>{
+    const to=+n.dataset.count,t0=performance.now();
+    const step=t=>{const p=Math.min((t-t0)/1400,1);n.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step)};
+    requestAnimationFrame(step);
+  });
+  io.unobserve(e.target);
+}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
